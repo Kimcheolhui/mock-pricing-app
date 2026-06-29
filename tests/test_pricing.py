@@ -9,6 +9,12 @@ def test_regular_customer_has_no_discount() -> None:
     assert actual == 2200, "regular tier should apply no discount before 10% tax"
 
 
+def test_bronze_customer_gets_two_percent_discount() -> None:
+    actual = calculate_total(unit_price=1000, quantity=2, customer_tier="bronze", tax_rate=0.1)
+
+    assert actual == 2156, "bronze tier should apply a 2% discount before 10% tax"
+
+
 def test_silver_customer_gets_five_percent_discount() -> None:
     actual = calculate_total(unit_price=1000, quantity=2, customer_tier="silver", tax_rate=0.1)
 
