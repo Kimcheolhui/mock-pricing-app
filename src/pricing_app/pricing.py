@@ -5,6 +5,7 @@ from decimal import Decimal
 
 TIER_DISCOUNTS = {
     "regular": Decimal("0.00"),
+    "bronze": Decimal("0.02"),
     "silver": Decimal("0.05"),
     "gold": Decimal("0.10"),
     "enterprise": Decimal("0.15"),
