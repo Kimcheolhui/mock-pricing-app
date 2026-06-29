@@ -1,0 +1,34 @@
+version: 1
+
+rules:
+  - name: read-only
+    match:
+      commandPrefixes:
+        - git status
+        - git diff
+        - ls
+    action: allow
+
+  - name: dependency-install
+    match:
+      commandPrefixes:
+        - npm install
+        - pip install
+        - uv sync
+    action: sandbox-recommended
+
+  - name: migration
+    match:
+      commandPrefixes:
+        - alembic upgrade
+        - prisma migrate
+        - flyway migrate
+    action: sandbox-required
+
+  - name: cloud-mutation
+    match:
+      commandPrefixes:
+        - az deployment group create
+        - kubectl apply
+        - terraform apply
+    action: block

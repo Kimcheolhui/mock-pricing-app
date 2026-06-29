@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "copilot-saferun-pre-pr",
+  "description": "GHCP hook contract for mandatory pre-PR agent-planned sandbox validation.",
+  "hooks": {
+    "beforePrCreate": {
+      "required": true,
+      "command": ".github/saferun/bin/ghcp-saferun pre-pr --runner aca",
+      "agentProcedure": [
+        "Inspect the workspace diff.",
+        "Select relevant test, build, lint, or smoke commands for the changed code and tests.",
+        "Run the selected commands with repeated --command arguments.",
+        "Review the sandbox output and SafeRun evidence.",
+        "Proceed with PR creation only when the dynamic result is acceptable for the change."
+      ]
+    },
+    "beforeCommand": {
+      "script": ".github/hooks/scripts/saferun-command-gate.sh",
+      "policy": ".github/saferun/command-policy.yaml"
+    }
+  }
+}

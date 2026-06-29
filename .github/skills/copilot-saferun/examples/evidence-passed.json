@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "stateId": "example-state",
+  "runner": "aca",
+  "result": {
+    "status": "passed"
+  },
+  "commands": [
+    {
+      "name": "validate-1",
+      "command": "pytest tests/test_discount.py -q",
+      "exit_code": 0
+    }
+  ],
+  "agentAssessment": {
+    "decision": "pass",
+    "summary": "The agent inspected the sandbox output and found no failing tests for the changed code."
+  }
+}

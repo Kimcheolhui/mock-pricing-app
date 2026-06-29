@@ -1,0 +1,58 @@
+version: 1
+name: ghcp-saferun
+
+sandbox:
+  provider: azure-container-apps-sandboxes
+  type: standard
+  subscriptionId: aa3a0813-c921-4974-abb8-a0a68afd72a0
+  resourceGroup: rg-kc-saferun
+  region: koreacentral
+  sandboxGroup: sg-kc-saferun
+  diskImage: ubuntu
+  resourceTier: M
+  autoSuspendSeconds: 300
+  autoDeleteAfterDays: 1
+
+sync:
+  mode: archive
+  includeUntracked: true
+  exclude:
+    - .git/
+    - .venv/
+    - node_modules/
+    - dist/
+    - build/
+    - .env
+    - .env.*
+    - .azure/
+    - .ssh/
+    - __pycache__/
+    - "*.egg-info/"
+    - "*.pyc"
+    - .github/saferun/runtime/
+
+commands:
+  validate:
+    - export DEBIAN_FRONTEND=noninteractive && if ! $SAFERUN_PYTHON -m pip --version >/dev/null 2>&1; then apt-get update >/tmp/apt.log && apt-get install -y python3-pip >/tmp/pip-install.log; fi && $SAFERUN_PYTHON -m pip install --break-system-packages --root-user-action=ignore -e '.[dev]' && $SAFERUN_PYTHON -m pytest tests/test_pricing.py -q
+
+agentValidation:
+  requiredBeforePr: true
+  mode: agent-planned
+  defaultRunner: aca
+  allowedCommandClasses:
+    - test
+    - build
+    - lint
+    - smoke
+
+network:
+  egressDefault: deny
+  allow:
+    - github.com
+    - api.github.com
+    - pypi.org
+    - files.pythonhosted.org
+
+artifacts:
+  collect:
+    - .github/saferun/runtime/reports/*.md

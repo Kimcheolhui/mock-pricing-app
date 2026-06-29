@@ -1,0 +1,6 @@
+*
+!.gitignore
+!evidence/
+!reports/
+!evidence/.gitkeep
+!reports/.gitkeep
